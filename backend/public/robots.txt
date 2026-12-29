@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Keep the admin area and API out of search results
+Disallow: /dashboard
+Disallow: /api/
+
+# Block common sensitive paths
+Disallow: /storage/logs
+Disallow: /storage/framework
+Disallow: /.env
