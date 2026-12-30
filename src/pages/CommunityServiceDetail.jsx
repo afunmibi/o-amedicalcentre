@@ -266,56 +266,6 @@ export default function CommunityServiceDetail() {
                   </div>
                 </div>
 
-                {galleryImages.length ? (
-                  <div className="mt-10">
-                    <h2 className="text-xl font-display font-bold text-charcoal mb-4">
-                      Gallery
-                    </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {galleryImages.map((url, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          onClick={() => setGalleryLightbox({ open: true, index: i })}
-                          className="group relative overflow-hidden rounded-xl aspect-square"
-                        >
-                          <img
-                            src={url}
-                            alt={`${service.title} gallery photo ${i + 1}`}
-                            loading="lazy"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                            <ImageIcon size={20} className="text-white" />
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-
-                {galleryVideos.length ? (
-                  <div className="mt-10">
-                    <h2 className="text-xl font-display font-bold text-charcoal mb-4">
-                      Programme Videos
-                    </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {galleryVideos.map((url, i) => (
-                        <div key={i} className="aspect-video rounded-xl overflow-hidden border border-light-gray bg-black">
-                          <video
-                            controls
-                            playsInline
-                            preload="metadata"
-                            poster={galleryImages[0]}
-                            className="w-full h-full object-cover"
-                          >
-                            <source src={url} type="video/mp4" />
-                          </video>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
               </div>
 
               <aside className="space-y-6">
@@ -383,6 +333,79 @@ export default function CommunityServiceDetail() {
                 </div>
               </aside>
             </div>
+
+            {galleryImages.length ? (
+              <div className="mt-14 pt-12 border-t border-light-gray/70">
+                <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <h2 className="text-2xl font-display font-bold text-charcoal">
+                        Photo Gallery
+                      </h2>
+                      <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                        {galleryImages.length} {galleryImages.length === 1 ? "photo" : "photos"}
+                      </span>
+                    </div>
+                    <p className="text-sm text-gray-500 mt-1">
+                      Click any photo to view it full size.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {galleryImages.map((url, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setGalleryLightbox({ open: true, index: i })}
+                      className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-light/50 border border-light-gray/60 shadow-sm hover:shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    >
+                      <img
+                        src={url}
+                        alt={`${service.title} gallery photo ${i + 1}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span className="w-10 h-10 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                          <ImageIcon size={18} />
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {galleryVideos.length ? (
+              <div className="mt-14 pt-12 border-t border-light-gray/70">
+                <div className="flex items-center gap-3 mb-6">
+                  <h2 className="text-2xl font-display font-bold text-charcoal">
+                    Programme Videos
+                  </h2>
+                  <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                    {galleryVideos.length} {galleryVideos.length === 1 ? "video" : "videos"}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {galleryVideos.map((url, i) => (
+                    <div
+                      key={i}
+                      className="aspect-video rounded-2xl overflow-hidden border border-light-gray/70 bg-black shadow-sm"
+                    >
+                      <video
+                        controls
+                        playsInline
+                        preload="metadata"
+                        poster={galleryImages[0]}
+                        className="w-full h-full object-cover"
+                      >
+                        <source src={url} type="video/mp4" />
+                      </video>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         </section>
 

@@ -1,0 +1,1 @@
+import{u as e}from"./createLucideIcon-BQ-Le_w6.js";import{n as t}from"./index-DpgLisMS.js";import{t as n}from"./LegalPage-F-NAgIVX.js";var r=e();function i(){let{getPrivacyPolicy:e}=t();return(0,r.jsx)(n,{data:e(),defaultTitle:`Privacy Policy`,defaultSubtitle:`How we collect, use, and safeguard your personal and medical information.`})}export{i as default};

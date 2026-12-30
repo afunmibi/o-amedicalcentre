@@ -1,1 +1,0 @@
-import{u as e}from"./createLucideIcon-BQ-Le_w6.js";import{n as t}from"./index-CGm3d0IV.js";import{t as n}from"./LegalPage-C3FPX4tc.js";var r=e();function i(){let{getTermsOfService:e}=t();return(0,r.jsx)(n,{data:e(),defaultTitle:`Terms of Service`,defaultSubtitle:`The terms and conditions governing use of our website and services.`})}export{i as default};
